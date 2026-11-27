@@ -1,0 +1,115 @@
+:root {
+  --accent: #ff7a33;
+  --accent-dark: #ff8f4d;
+  --accent-soft: #3a2415;
+  --bg: #131110;
+  --bg2: #1c1815;
+  --gold: #f5a623;
+  --ink: #fff7ed;
+  --ink2: #cbbba9;
+  --line: #3a332c;
+  --radius: 20px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 50px rgba(0, 0, 0, 0.5);
+  --surface: #1e1a17;
+  --surface2: #26201c;
+  --teal: #0a1e20;
+  --teal2: #0e2b2e;
+}
+
+.btn-accent {
+  background-color: var(--accent);
+  color: var(--ink);
+  box-shadow: 0 10px 22px rgba(232, 93, 26, 0.28);
+  transition: all ease-in-out .3s;
+}
+
+.btn-accent:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(232, 93, 26, 0.35);
+}
+
+.text-accent{
+  color: var(--accent);
+}
+
+.navbar-brand{
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: .08em;
+}
+
+/* Sticky shadow appears after scrolling */
+.custom-navbar {
+  transition:
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+  background: color-mix(in srgb, --bg 88%, transparent) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.custom-navbar.scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Link hover + active effects (desktop) */
+.custom-navbar .nav-link {
+  position: relative;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem !important;
+}
+.custom-navbar .nav-link::after {
+  /* underline - note: this overrides Bootstrap's dropdown caret on the toggle, see fix below */
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: bottom center;
+  transition: transform 0.3s ease-out; /* Smooth slide */
+}
+.custom-navbar .nav-link:hover::after,
+.custom-navbar .nav-link.active::after {
+  transform: scaleX(1);
+}
+.custom-navbar .nav-link.active {
+  color: #fff !important;
+}
+/* 
+.custom-navbar .nav-link:hover{
+  color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+  border-radius: 25px;
+} */
+
+/* Restore dropdown caret */
+.custom-navbar .dropdown-toggle::before {
+  content: none;
+}
+
+/* Offcanvas sizing on mobile */
+@media (max-width: 991.98px) {
+  .offcanvas {
+    width: 300px !important;
+    max-width: 85vw;
+  }
+  .custom-navbar .nav-link::after {
+    display: none;
+  }
+  .custom-navbar .nav-link {
+    padding: 0.65rem 0 !important;
+    font-size: 1.05rem;
+  }
+  .custom-navbar .nav-link.active {
+    color: #0d6efd !important;
+  }
+}
+
+/* Smooth scrolling for anchor links */
+html {
+  scroll-padding-top: 76px;
+} /* offset for sticky navbar height */
